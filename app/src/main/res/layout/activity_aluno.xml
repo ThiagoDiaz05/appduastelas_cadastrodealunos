@@ -7,26 +7,26 @@
     android:layout_height="match_parent"
     android:background="#6D6767"
     android:padding="16dp"
-    tools:context=".view.ProdutoActivity">
+    tools:context=".view.AlunoActivity">
 
     <TextView
-        android:id="@+id/txv_preco_produto"
+        android:id="@+id/txv_matricula_aluno"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
         android:layout_marginTop="28dp"
-        android:text="Preço do Produto:"
+        android:text="matricula:"
         android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="@+id/txv_nome_produto"
-        app:layout_constraintTop_toBottomOf="@+id/txv_nome_produto" />
+        app:layout_constraintStart_toStartOf="@+id/txv_nome_aluno"
+        app:layout_constraintTop_toBottomOf="@+id/txv_nome_aluno" />
 
     <TextView
-        android:id="@+id/txv_nome_produto"
+        android:id="@+id/txv_nome_aluno"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="104dp"
         android:layout_marginTop="144dp"
-        android:text="Nome do Produto:"
+        android:text="Nome do Aluno:"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"

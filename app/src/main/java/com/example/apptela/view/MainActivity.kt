@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.apptela.R
-import com.example.apptela.model.Produto
+import com.example.apptela.model.Aluno
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class MainActivity : AppCompatActivity() {
@@ -23,25 +23,23 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val edtNomeProduto = findViewById<EditText>(R.id.edt_nome_produto)
-        val edtPrecoProduto = findViewById<EditText>(R.id.edt_preco_produto)
+        val edtNomeAluno = findViewById<EditText>(R.id.edt_nome_aluno)
         val btnCadastrar = findViewById<Button>(R.id.btn_cadastrar)
         val fabAvanca = findViewById<FloatingActionButton>(R.id.fab_avanca)
-        var produto = Produto ("sem Produto",0.0)
+        var aluno = Aluno ("sem Produto",0)
 
         btnCadastrar.setOnClickListener{
-            val nome = edtNomeProduto.text.toString()
-            val preco = edtPrecoProduto.text.toString().toDouble()
-            produto = Produto(nome,preco)
+            val nome = edtNomeAluno.text.toString()
+            val numero = (1000..9999).random()
+            aluno = Aluno(nome,numero)
             alertaSucesso()
-            edtNomeProduto.text.clear()
-            edtPrecoProduto.text.clear()
+            edtNomeAluno.text.clear()
         }
 
         fabAvanca.setOnClickListener{
-            val intent = Intent (this, ProdutoActivity::class.java)
-            intent.putExtra("nomeProduto", produto.nomeProduto)
-            intent.putExtra("precoProduto" , produto.precoProduto.toString())
+            val intent = Intent (this, AlunoActivity::class.java)
+            intent.putExtra("nomeAluno", aluno.nomeAluno)
+            intent.putExtra("matriculaAluno" , aluno.matriculaAluno.toString())
             startActivity(intent)
         }
     }
